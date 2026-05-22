@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-50: #fff0f5;
+    --pink-100: #ffd6e7;
+    --pink-200: #ffb3ce;
+    --pink-300: #ff85b0;
+    --pink-400: #e8607e;
+    --pink-500: #c94068;
+    --white: #ffffff;
+    --text-dark: #2a1520;
+    --text-mid: #6b3a4e;
+    --text-light: #a07080;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --transition: 0.3s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  [contenteditable]:focus {
+    outline: 2px dashed var(--pink-300);
+    outline-offset: 4px;
+    border-radius: 4px;
+    background: rgba(255,182,213,0.08);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--pink-100);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--pink-400);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color var(--transition);
+  }
+
+  .nav-links a:hover { color: var(--pink-400); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(105deg, rgba(255,240,245,0.97) 0%, rgba(255,240,245,0.88) 42%, rgba(255,240,245,0.5) 65%, transparent 100%),
+      url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&q=80&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 4rem 4rem;
+    max-width: 680px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    background: var(--pink-50);
+    border: 1px solid var(--pink-200);
+    padding: 0.35rem 1rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--pink-400);
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    background: var(--pink-400);
+    color: #fff;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .btn-primary:hover {
+    background: var(--pink-500);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--pink-300);
+    color: var(--pink-500);
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all var(--transition);
+  }
+
+  .btn-outline:hover {
+    background: var(--pink-50);
+    border-color: var(--pink-400);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--pink-400); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--pink-50);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-photo-wrap {
+    position: relative;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: block;
+    background: var(--pink-100);
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--pink-400);
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 2px dashed var(--pink-300);
+    transition: background var(--transition);
+  }
+
+  .photo-placeholder:hover { background: linear-gradient(135deg, var(--pink-200) 0%, var(--pink-300) 100%); }
+
+  .photo-placeholder svg { width: 48px; opacity: 0.5; }
+
+  .about-deco {
+    position: absolute;
+    bottom: -24px; right: -24px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--pink-200);
+    z-index: -1;
+  }
+
+  .about-text p {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--pink-400);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .skill-card {
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(200,80,100,0.1);
+  }
+
+  .skill-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--pink-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-card p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--pink-50); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--pink-100);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(200,80,100,0.12);
+  }
+
+  .project-thumb {
+    height: 200px;
+    background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink-400);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-thumb-1 { background: linear-gradient(135deg, #ffd6e7, #ffc0d0); }
+  .project-thumb-2 { background: linear-gradient(135deg, #ffe0ec, #ffd6e7); }
+  .project-thumb-3 { background: linear-gradient(135deg, #ffebf2, #ffd6e7); }
+
+  .project-body { padding: 1.5rem; }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pink-500);
+    background: var(--pink-50);
+    border: 1px solid var(--pink-200);
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-body h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-body p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--pink-400);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  .project-link:hover { color: var(--pink-500); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--pink-200), var(--pink-100));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.45rem; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--pink-400);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--pink-300);
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .timeline-company {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--pink-50) 0%, var(--white) 100%);
+    text-align: center;
+  }
+
+  #contact .section-title { margin-bottom: 0.75rem; }
+
+  #contact p.lead {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-form {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--pink-300);
+    box-shadow: 0 0 0 3px rgba(232,96,126,0.1);
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: var(--text-light); }
+
+  .contact-form textarea { height: 140px; resize: vertical; }
+
+  .contact-form button {
+    padding: 1rem 2rem;
+    background: var(--pink-400);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .contact-form button:hover {
+    background: var(--pink-500);
+    transform: translateY(-2px);
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--pink-200);
+    border-radius: 99px;
+    transition: all var(--transition);
+  }
+
+  .social-link:hover {
+    background: var(--pink-50);
+    border-color: var(--pink-300);
+    color: var(--pink-500);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem 4rem;
+    font-size: 0.82rem;
+  }
+
+  footer span { color: var(--pink-300); }
+
+  /* ── EDIT HINT ── */
+  .edit-hint {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    background: var(--pink-400);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 20px rgba(200,80,100,0.3);
+    z-index: 200;
+    animation: fadeUp 0.5s 1s ease both;
+    pointer-events: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    section { padding: 4rem 2rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-content { padding: 8rem 2rem 4rem; }
+    .nav-links { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" contenteditable="true">Your Name</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag" contenteditable="true">✦ Open to opportunities</div>
+    <h1 class="hero-name">
+      Hi, I'm <em contenteditable="true">Your Name</em>
+    </h1>
+    <p class="hero-tagline" contenteditable="true">
+      A passionate designer &amp; developer crafting beautiful digital experiences that make people's lives a little better.
+    </p>
+    <div class="btn-group">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-photo-wrap">
+    <div class="photo-placeholder" onclick="triggerPhotoUpload()" title="Click to upload your photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+        <circle cx="12" cy="13" r="3"/>
+        <path d="M9 7l1-3h4l1 3"/>
+      </svg>
+      Click to add your photo
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(this)" />
+    <div class="about-deco"></div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">A creative mind<br>with a <em>technical heart</em></h2>
+    <p contenteditable="true">
+      I'm a designer and developer based in [Your City]. I love blending aesthetics with functionality to create digital products that are both beautiful and intuitive.
+    </p>
+    <p contenteditable="true">
+      With a background in [Your Field], I bring a unique perspective to every project — whether it's a sleek interface, a compelling brand, or an elegant codebase.
+    </p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num" contenteditable="true">3+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" contenteditable="true">20+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" contenteditable="true">15+</div>
+        <div class="stat-label">Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Skills &amp; <em>Expertise</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h3 contenteditable="true">UI/UX Design</h3>
+      <p contenteditable="true">Creating intuitive, user-centered interfaces with Figma and modern design principles.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <h3 contenteditable="true">Web Development</h3>
+      <p contenteditable="true">Building fast, responsive websites with HTML, CSS, JavaScript, and modern frameworks.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">✍️</div>
+      <h3 contenteditable="true">Content Writing</h3>
+      <p contenteditable="true">Crafting clear, engaging copy that connects with audiences and tells compelling stories.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3 contenteditable="true">Data Analysis</h3>
+      <p contenteditable="true">Turning raw data into meaningful insights that drive smart, informed decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal">
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Featured <em>Projects</em></h2>
+  </div>
+  <div class="portfolio-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb project-thumb-1">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#c94068;opacity:0.6">Project Preview</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag" contenteditable="true">Design</span>
+        <h3 contenteditable="true">Brand Identity Project</h3>
+        <p contenteditable="true">A full brand identity system for a lifestyle startup — logo, color palette, typography, and digital guidelines.</p>
+        <a href="#" class="project-link" contenteditable="false">View Project →</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb project-thumb-2">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#c94068;opacity:0.6">Project Preview</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag" contenteditable="true">Development</span>
+        <h3 contenteditable="true">E-Commerce Platform</h3>
+        <p contenteditable="true">Designed and developed a full-featured online shop with cart functionality and mobile-first layout.</p>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb project-thumb-3">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#c94068;opacity:0.6">Project Preview</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag" contenteditable="true">Research</span>
+        <h3 contenteditable="true">UX Research Study</h3>
+        <p contenteditable="true">Conducted user interviews and usability tests to redesign a complex enterprise dashboard experience.</p>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">My Journey</div>
+    <h2 class="section-title">Work <em>Experience</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date" contenteditable="true">2022 – Present</div>
+      <div class="timeline-role" contenteditable="true">Senior Designer</div>
+      <div class="timeline-company" contenteditable="true">Company Name · Full-time</div>
+      <p class="timeline-desc" contenteditable="true">Led design for core product features used by 50,000+ users. Collaborated with engineers and product teams to ship high-quality experiences on tight timelines.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date" contenteditable="true">2020 – 2022</div>
+      <div class="timeline-role" contenteditable="true">UI/UX Designer</div>
+      <div class="timeline-company" contenteditable="true">Agency Name · Full-time</div>
+      <p class="timeline-desc" contenteditable="true">Worked across 10+ client projects spanning fintech, education, and e-commerce. Developed brand systems and interactive prototypes.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date" contenteditable="true">2019 – 2020</div>
+      <div class="timeline-role" contenteditable="true">Design Intern</div>
+      <div class="timeline-company" contenteditable="true">Startup Name · Internship</div>
+      <p class="timeline-desc" contenteditable="true">Assisted with visual design, social media assets, and user research for a growing SaaS startup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Say Hello</div>
+    <h2 class="section-title">Let's Work <em>Together</em></h2>
+    <p class="lead" contenteditable="true">Have a project in mind or just want to connect? I'd love to hear from you. Drop me a message!</p>
+  </div>
+  <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+    </div>
+    <input type="text" placeholder="Subject" />
+    <textarea placeholder="Your message..."></textarea>
+    <button type="submit">Send Message ✦</button>
+  </form>
+  <div class="social-links reveal">
+    <a href="#" class="social-link" contenteditable="false">🔗 LinkedIn</a>
+    <a href="#" class="social-link" contenteditable="false">🐙 GitHub</a>
+    <a href="#" class="social-link" contenteditable="false">🐦 Twitter</a>
+    <a href="#" class="social-link" contenteditable="false">📷 Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed with ♥ by <span contenteditable="true">Your Name</span> · <span id="year"></span></p>
+</footer>
+
+<!-- EDIT HINT -->
+<div class="edit-hint">✏️ Click any text to edit</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  function triggerPhotoUpload() {
+    document.getElementById('photoInput').click();
+  }
+
+  function loadPhoto(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const wrap = document.querySelector('.about-photo-wrap');
+      const placeholder = wrap.querySelector('.photo-placeholder');
+      let img = wrap.querySelector('img.about-photo');
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'about-photo';
+        img.title = 'Click to change photo';
+        img.style.cursor = 'pointer';
+        img.onclick = triggerPhotoUpload;
+        placeholder.replaceWith(img);
+      }
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Message sent!';
+    btn.style.background = '#3a9e6e';
+    setTimeout(() => {
+      btn.textContent = 'Send Message ✦';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
